@@ -1,0 +1,1 @@
+{"root":["./src/index.ts","./src/authentication/auth.ts","./src/authentication/authrole.ts","./src/config/jwt_secret.ts","./src/models/connection.ts","./src/models/tasks.ts","./src/models/users.ts","./src/routes/login.ts","./src/routes/signup.ts","./src/routes/task.ts","./src/schemas/tasks.ts","./src/schemas/users.ts"],"version":"5.9.2"}
