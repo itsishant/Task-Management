@@ -1,10 +1,12 @@
 import api from './api';
-import { User, UserFormData, UserRole } from '../types';
+import type { User, UserFormData, UserRole } from '../types/index';
 
 export const fetchUsers = async () => {
   const response = await api.get<{ users: User[] }>('/users');
   return response.data.users;
 };
+
+export const getAllUsers = fetchUsers;
 
 export const fetchUserById = async (id: string) => {
   const response = await api.get<{ user: User }>(`/users/${id}`);

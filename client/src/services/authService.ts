@@ -1,5 +1,5 @@
 import api from './api';
-import { LoginCredentials, SignupData, AuthResponse, User } from '../types';
+import type { LoginCredentials, SignupData, AuthResponse, User } from '../types/index';
 
 export const login = async (credentials: LoginCredentials): Promise<AuthResponse> => {
   const response = await api.post<AuthResponse>('/auth/login', credentials);

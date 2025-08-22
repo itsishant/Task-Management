@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { fetchTasks, updateTaskStatus, deleteTask } from '../../services/taskService';
-import { Task, TaskStatus } from '../../types';
+import type { Task, TaskStatus } from '../../types';
 
 const statusOptions: { value: TaskStatus; label: string; color: string }[] = [
   { value: 'Pending', label: 'Pending', color: 'bg-yellow-100 text-yellow-800' },

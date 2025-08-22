@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
-import { fetchUsers, updateUserRole, deleteUser } from '../../services/userService';
-import type { User, UserRole } from '../../types';
+import { fetchUsers, updateUserRole, deleteUser, createUser } from '../../services/userService';
+import type { User, UserRole, UserFormData } from '../../types';
 
 const roleOptions: { value: UserRole; label: string }[] = [
   { value: 'User', label: 'User' },
@@ -13,11 +13,11 @@ const UserManagement: React.FC = () => {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [showCreateForm, setShowCreateForm] = useState(false);
-  const [newUser, setNewUser] = useState({
+  const [newUser, setNewUser] = useState<UserFormData>({
     name: '',
     email: '',
     password: '',
-    role: 'User' as UserRole,
+    role: 'User',
   });
 
   useEffect(() => {
@@ -64,19 +64,8 @@ const UserManagement: React.FC = () => {
   const handleCreateUser = async (e: React.FormEvent) => {
     e.preventDefault();
     try {
-      // In a real app, you would call createUser API here
-      // For now, we'll just add it to the local state
-      const mockUser: User = {
-        _id: `temp-${Date.now()}`,
-        name: newUser.name,
-        email: newUser.email,
-        role: newUser.role,
-        // In a real app, you would get this from the API response
-        createdAt: new Date().toISOString(),
-        updatedAt: new Date().toISOString(),
-      };
-      
-      setUsers([...users, mockUser]);
+      const createdUser = await createUser(newUser);
+      setUsers([...users, createdUser]);
       setShowCreateForm(false);
       setNewUser({
         name: '',

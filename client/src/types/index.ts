@@ -12,7 +12,10 @@ export interface User {
 }
 
 // Task status type
-export type TaskStatus = 'Pending' | 'In Progress' | 'Completed';
+export type TaskStatus = 'Pending' | 'In Progress' | 'In Review' | 'Completed';
+
+// Task priority type
+export type TaskPriority = 'Low' | 'Medium' | 'High';
 
 // Task interface
 export interface Task {
@@ -20,9 +23,10 @@ export interface Task {
   title: string;
   description: string;
   status: TaskStatus;
+  priority: TaskPriority;
   assignedTo: string | User;
   createdBy: string | User;
-  dueDate?: string;
+  dueDate: string;
   createdAt?: string;
   updatedAt?: string;
 }

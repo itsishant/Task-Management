@@ -1,5 +1,5 @@
 import api from './api';
-import { Task, TaskFormData, TaskStatus } from '../types';
+import type { Task, TaskFormData, TaskStatus } from '../types';
 
 export const fetchTasks = async (filters: { status?: TaskStatus; assignedTo?: string } = {}) => {
   const response = await api.get<{ tasks: Task[] }>('/tasks', { params: filters });
@@ -10,6 +10,8 @@ export const fetchTaskById = async (id: string) => {
   const response = await api.get<{ task: Task }>(`/tasks/${id}`);
   return response.data.task;
 };
+
+export const getTask = fetchTaskById;
 
 export const createTask = async (taskData: TaskFormData) => {
   const response = await api.post<{ task: Task }>('/tasks', taskData);
